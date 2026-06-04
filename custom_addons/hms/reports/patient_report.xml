@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_hms_patient" model="ir.actions.report">
+        <field name="name">Patient Status Report</field>
+        <field name="model">hms.patient</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hms.report_hms_patient_template</field>
+        <field name="report_file">hms.report_hms_patient_template</field>
+        <field name="print_report_name">'Patient_Report_%s' % (object.first_name)</field>
+        <field name="binding_model_id" ref="model_hms_patient"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_hms_patient_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-family: 'Helvetica';">
+                        <div class="text-center" style="border-bottom: 2px solid #714B67; margin-bottom: 20px;">
+                            <h2>Patient Status Report</h2>
+                        </div>
+                        
+                        <div class="row" style="margin-bottom: 20px;">
+                            <div class="col-6">
+                                <p><strong>Name:</strong> <span t-field="o.first_name"/> <span t-field="o.last_name"/></p>
+                                <p><strong>Age:</strong> <span t-field="o.age"/></p>
+                                <p><strong>Email:</strong> <span t-field="o.email"/></p>
+                                <p><strong>Birth Date:</strong> <span t-field="o.birth_date"/></p>
+                            </div>
+                            <div class="col-6">
+                                <p><strong>PCR Ratio:</strong> <span t-field="o.cr_ratio"/></p>
+                                <p><strong>Status:</strong> <span t-field="o.state"/></p>
+                            </div>
+                        </div>
+
+                        <h3 style="border-bottom: 1px solid #eee; padding-bottom: 5px;">Log History</h3>
+                        <table class="table table-sm table-striped">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Date</th>
+                                    <th>Info</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="o.history_ids" t-as="log">
+                                    <tr>
+                                        <td><span t-field="log.create_uid.name"/></td>
+                                        <td><span t-field="log.create_date"/></td>
+                                        <td><span t-field="log.description"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
