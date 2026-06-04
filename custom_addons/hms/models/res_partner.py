@@ -5,7 +5,7 @@ class ResPartner(models.Model):
     _inherit = 'res.partner'
 
     related_patient_id = fields.Many2one('hms.patient', string="Related Patient")
-    vat = fields.Char(string="Tax ID", required=True)
+    vat = fields.Char(string="Tax ID")
 
     @api.constrains('related_patient_id')
     def _check_customer_patient_email(self):

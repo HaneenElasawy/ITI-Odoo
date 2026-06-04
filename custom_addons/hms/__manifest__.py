@@ -8,6 +8,7 @@
         'security/hms_security.xml',
         'security/ir.model.access.csv',
         'views/hms_views.xml',
+        'views/res_partner_view.xml',
         'reports/patient_report.xml',
     ],
     'installable': True,
